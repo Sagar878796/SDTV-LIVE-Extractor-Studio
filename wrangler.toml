@@ -1,3 +1,4 @@
+
 name = "sdtv-live-extractor-studio"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
@@ -9,4 +10,4 @@ not_found_handling = "single-page-application"
 
 [[kv_namespaces]]
 binding = "DATA"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "20173b38b86b4f4d97da032f14acdf94"
