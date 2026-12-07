@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <title>SDTV LIVE — Extractor Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">▶</div><div><b>SDTV LIVE</b><small>EXTRACTOR STUDIO</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav active" data-view="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-view="channels">▣ <span>Channel Manager</span></button>
+      <button class="nav" data-view="playlists">▤ <span>Playlist Studio</span></button>
+      <div class="nav-label">TOOLS</div>
+      <button class="nav" data-view="json">{" } <span>JSON Studio</span></button>
+      <button class="nav" data-view="m3u">≋ <span>M3U Studio</span></button>
+      <button class="nav" data-view="mpd">◈ <span>MPD Inspector</span></button>
+      <button class="nav" data-view="settings">⚙ <span>Settings</span></button>
+      <div class="sidebar-bottom"><span class="dot"></span> Cloudflare connected <small>JSON storage via KV</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">STREAMING CONTROL CENTER</span><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions"><span class="status"><i></i> API STATUS</span><button class="btn ghost" id="login-btn">Admin Login</button></div>
+      </header>
+      <section id="view-dashboard" class="view">
+        <div class="hero"><div><span class="eyebrow">WELCOME TO YOUR STUDIO</span><h2>Manage your streaming library.</h2><p>Organize authorized channel sources, build playlists and export clean JSON or M3U files.</p><button class="btn primary" data-goto="channels">＋ Add channels</button></div><div class="hero-art">SD<span>TV</span><b>LIVE</b><small>EXTRACTOR STUDIO</small></div></div>
+        <div class="stats"><article class="stat"><small>TOTAL CHANNELS</small><strong id="stat-channels">0</strong><span>In your library</span></article><article class="stat"><small>ACTIVE CHANNELS</small><strong id="stat-active">0</strong><span>Enabled sources</span></article><article class="stat"><small>PLAYLISTS</small><strong id="stat-playlists">0</strong><span>Saved collections</span></article><article class="stat"><small>STORAGE</small><strong>JSON</strong><span>Cloudflare KV</span></article></div>
+        <div class="panel"><div class="panel-head"><div><h3>Recent channels</h3><p>Your latest channel records</p></div><button class="btn ghost" data-goto="channels">View all →</button></div><div id="recent-list" class="empty">No channels yet. Add your first channel to begin.</div></div>
+      </section>
+      <section id="view-channels" class="view hidden">
+        <div class="toolbar"><input id="channel-search" placeholder="Search name, category or language…"><select id="category-filter"><option value="">All categories</option></select><button class="btn primary" id="add-channel">＋ Add channel</button></div>
+        <div class="panel"><div class="panel-head"><div><h3>Channel library</h3><p>Manage your own or otherwise authorized stream URLs</p></div><span class="count" id="channel-count">0 CHANNELS</span></div><div class="table-wrap"><table><thead><tr><th>CHANNEL</th><th>CATEGORY</th><th>LANGUAGE</th><th>TYPE</th><th>STATUS</th><th></th></tr></thead><tbody id="channel-rows"></tbody></table></div></div>
+      </section>
+      <section id="view-playlists" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>Playlist Studio</h3><p>Create named collections from your channel library</p></div><button class="btn primary" id="new-playlist">＋ New playlist</button></div><div id="playlist-list" class="empty">No playlists created.</div></div></section>
+      <section id="view-json" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>JSON Studio</h3><p>Import or export your channel library as JSON</p></div><button class="btn primary" id="export-json">↓ Export JSON</button></div><textarea id="json-editor" spellcheck="false" placeholder='{"channels":[...],"playlists":[]}'></textarea><div class="row-actions"><label class="btn ghost file-btn">Choose JSON file<input type="file" id="json-file" accept=".json,application/json"></label><button class="btn primary" id="import-json">Import JSON</button></div><p class="hint">Import replaces the current library. Export a backup before importing.</p></div></section>
+      <section id="view-m3u" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>M3U Studio</h3><p>Generate an M3U playlist from enabled channels with valid URLs</p></div><button class="btn primary" id="make-m3u">Generate M3U</button></div><textarea id="m3u-output" spellcheck="false" placeholder="#EXTM3U&#10;Generated playlist will appear here…"></textarea><div class="row-actions"><button class="btn ghost" id="copy-m3u">Copy</button><button class="btn ghost" id="download-m3u">Download .m3u</button></div></div></section>
+      <section id="view-mpd" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>MPD Inspector</h3><p>Inspect a manifest you own or are authorized to access. No DRM keys or cookies are extracted.</p></div></div><div class="toolbar"><input id="mpd-url" placeholder="https://example.com/manifest.mpd"><button class="btn primary" id="inspect-mpd">Inspect URL</button></div><pre id="mpd-result" class="result">Paste an MPD manifest URL to inspect its URL metadata.</pre></div></section>
+      <section id="view-settings" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>Studio settings</h3><p>Admin access and deployment information</p></div></div><div class="setting"><div><b>Admin API token</b><p>Stored only in this browser session. Set ADMIN_TOKEN as a Cloudflare Worker secret.</p></div><button class="btn ghost" id="change-token">Set token</button></div><div class="setting"><div><b>API health</b><p id="health-text">Checking…</p></div><button class="btn ghost" id="check-health">Check</button></div><div class="setting"><div><b>Data storage</b><p>Cloudflare Workers KV — JSON values</p></div><span class="pill">CONNECTED BY BINDING</span></div></div></section>
+      <footer>SDTV LIVE Extractor Studio <span>Use only content and stream sources you are authorized to manage.</span></footer>
+    </main>
+  </div>
+  <dialog id="channel-dialog"><form method="dialog" id="channel-form"><div class="dialog-head"><h3 id="dialog-title">Add channel</h3><button class="x" value="cancel">×</button></div><input type="hidden" id="edit-id"><label>Channel name<input id="f-name" required maxlength="120" placeholder="Example: My Live Channel"></label><div class="form-grid"><label>Category<input id="f-category" placeholder="General"></label><label>Language<input id="f-language" placeholder="Hindi"></label><label>Quality<select id="f-quality"><option>Auto</option><option>SD</option><option>HD</option><option>Full HD</option></select></label><label>Stream type<select id="f-type"><option>HLS</option><option>DASH</option><option>MP4</option><option>Other</option></select></label></div><label>Logo URL<input id="f-logo" type="url" placeholder="https://…"></label><label>Authorized stream URL<input id="f-url" type="url" placeholder="https://…"></label><label class="check"><input id="f-enabled" type="checkbox" checked> Enabled</label><div class="dialog-actions"><button class="btn ghost" value="cancel">Cancel</button><button class="btn primary" id="save-channel" value="default">Save channel</button></div></form></dialog>
+  <dialog id="playlist-dialog"><form method="dialog" id="playlist-form"><div class="dialog-head"><h3>New playlist</h3><button class="x" value="cancel">×</button></div><label>Playlist name<input id="p-name" required placeholder="My playlist"></label><label>Description<input id="p-desc" placeholder="Optional description"></label><div class="dialog-actions"><button class="btn ghost" value="cancel">Cancel</button><button class="btn primary" id="save-playlist" value="default">Create playlist</button></div></form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body></html>
